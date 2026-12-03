@@ -33,6 +33,34 @@
             "useFrameworks": "dynamic"
           }
         }
+      ],
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "VerseWidget",
+              "displayName": "Word for Today",
+              "description": "Today's verse from Kairos.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "widgets/VerseWidget.ios.tsx"
+              },
+              "android": {
+                "initialLayout": "widgets/VerseWidget.android.tsx",
+                "minWidth": 180,
+                "minHeight": 110,
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "resizeMode": "both"
+              }
+            }
+          ]
+        }
       ]
     ],
     "android": {

@@ -9,7 +9,7 @@
  * tree to re-render (the root layout re-keys the navigator when it changes).
  */
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Appearance } from "react-native";
 
 export type Scheme = "light" | "dark";
@@ -155,15 +155,15 @@ export function themed<T extends object>(build: () => T): T {
   });
 }
 
+const subscribePalette = (onChange: () => void) => {
+  listeners.add(onChange);
+  return () => {
+    listeners.delete(onChange);
+  };
+};
+const getPalette = () => current;
+
 /** Re-renders when the palette changes; returns the current palette. */
 export function usePalette(): Palette {
-  const [p, setP] = useState(current);
-  useEffect(() => {
-    listeners.add(setP);
-    setP(current);
-    return () => {
-      listeners.delete(setP);
-    };
-  }, []);
-  return p;
+  return useSyncExternalStore(subscribePalette, getPalette);
 }

@@ -27,6 +27,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  useAnimatedValue,
 } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -244,7 +245,7 @@ export default function FastingScreen() {
 
   const [sheetPlan, setSheetPlan] = useState<FastType | null>(null);
   const [tempStart, setTempStart] = useState(new Date());
-  const [tempEnd, setTempEnd] = useState(new Date(Date.now() + 6 * 3600_000));
+  const [tempEnd, setTempEnd] = useState(() => new Date(Date.now() + 6 * 3600_000));
   const [pickerField, setPickerField] = useState<"start" | "end" | null>(null);
 
   // ── Reminder time (hour 1-12 + AM/PM) ──
@@ -256,17 +257,26 @@ export default function FastingScreen() {
   // "Why Fast" greets you each time you arrive on Fasting (unless a fast is
   // running) and closes when you leave, so it never floats over other screens.
   const activeRef = useRef(false);
-  activeRef.current = fast.active;
+  useEffect(() => {
+    activeRef.current = fast.active;
+  }, [fast.active]);
   const loadedRef = useRef(false);
+  // Changing the theme remounts every screen in the stack, including this one when it is
+  // hidden under another screen; the pop-up must only open while Fasting is on screen.
+  const focusedRef = useRef(false);
   useFocusEffect(
     useCallback(() => {
+      focusedRef.current = true;
       if (loadedRef.current && !activeRef.current) setWhyOpen(true);
-      return () => setWhyOpen(false);
+      return () => {
+        focusedRef.current = false;
+        setWhyOpen(false);
+      };
     }, []),
   );
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const pulseAnim = useAnimatedValue(1);
 
   useEffect(() => {
     (async () => {
@@ -278,7 +288,7 @@ export default function FastingScreen() {
           if (saved.active && saved.startTime) setElapsed(Date.now() - saved.startTime);
         }
         loadedRef.current = true;
-        setWhyOpen(!(raw && JSON.parse(raw).active));
+        setWhyOpen(focusedRef.current && !(raw && JSON.parse(raw).active));
         const schedule = await getFastingSchedule();
         const { hour12, period } = to12Hour(schedule.reminderHour);
         setReminderHour12(hour12);
@@ -314,7 +324,7 @@ export default function FastingScreen() {
     } else {
       pulseAnim.setValue(1);
     }
-  }, [fast.active]);
+  }, [fast.active, pulseAnim]);
 
   const persist = useCallback(async (state: FastState) => {
     try {
@@ -542,7 +552,7 @@ export default function FastingScreen() {
               }}
             >
               <Text style={{ fontSize: scaleFont(12), color: c.ink(0.5), marginBottom: scaleSize(12) }}>
-                Pick the days you plan to fast each week, or fast daily. We'll remind you at the time you choose below.
+                Pick the days you plan to fast each week, or fast daily. We&apos;ll remind you at the time you choose below.
               </Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: scaleSize(8), marginBottom: scaleSize(14) }}>
                 {WEEKDAYS.map((day) => {
@@ -622,7 +632,7 @@ export default function FastingScreen() {
                 </TouchableOpacity>
               </View>
               <Text style={{ fontSize: scaleFont(11), color: c.ink(0.3), marginTop: scaleSize(8) }}>
-                We'll notify you at {reminderHour12}:00 {reminderPeriod} on{" "}
+                We&apos;ll notify you at {reminderHour12}:00 {reminderPeriod} on{" "}
                 {fast.dailyFast ? "every day you've set to fast daily" : "each selected day"}.
               </Text>
             </View>
@@ -747,7 +757,7 @@ export default function FastingScreen() {
                   {planById(sheetPlan).label}
                 </Text>
                 <Text style={{ fontSize: scaleFont(12), color: c.ink(0.4), marginBottom: scaleSize(18) }}>
-                  Pick when you'll start and when you plan to end.
+                  Pick when you&apos;ll start and when you plan to end.
                 </Text>
 
                 <TimeRow label="Start time" value={tempStart} onPress={() => setPickerField("start")} />
@@ -964,6 +974,10 @@ function WhyFastModal({ visible, onClose }: { visible: boolean; onClose: () => v
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             style={{
               position: "absolute",
+              // Above the full-width "WHY FAST" heading that shares this row; otherwise
+              // Android hands the tap to the heading and the button never fires.
+              zIndex: 2,
+              elevation: 2,
               top: scaleSize(14),
               right: scaleSize(14),
               width: scaleSize(32),
@@ -1030,7 +1044,7 @@ function HealthNote() {
       <Heart size={scaleSize(16)} color={c.danger} strokeWidth={2} />
       <Text style={{ flex: 1, fontSize: scaleFont(12), color: c.ink(0.6), lineHeight: scaleFont(18) }}>
         Fast with wisdom, not just zeal. Break every fast gently — water first, then light food — rather than
-        a heavy meal. Stop early if you feel faint, dizzy, or unwell. If you're pregnant, nursing, managing
+        a heavy meal. Stop early if you feel faint, dizzy, or unwell. If you&apos;re pregnant, nursing, managing
         diabetes, or on medication, talk to a doctor before longer or drier fasts.
       </Text>
     </View>

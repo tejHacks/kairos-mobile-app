@@ -136,6 +136,17 @@ export default function SettingsScreen() {
           />
         </Section>
 
+        {/* ── Home-screen widget ── */}
+        <Section title="Home-Screen Widget" desc="Keep today's verse on your home screen with the Word for Today widget.">
+          <View style={styles.optionRow}>
+            <Text style={styles.optionLabel}>
+              {Platform.OS === "ios"
+                ? "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for Kairos and tap Add Widget."
+                : "Touch and hold an empty spot on your home screen and tap Widgets. Find Kairos, then drag Word for Today onto your home screen."}
+            </Text>
+          </View>
+        </Section>
+
         {/* ── Footer ── */}
         <View style={styles.footerCard}>
           <Text style={styles.footerTitle}>Evening, morning and noon</Text>
