@@ -11,6 +11,7 @@ import { StatusBar } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { rescheduleSavedPrayerNotifications } from "../hooks/usePrayerTimes";
 import { initCrashlytics } from "../lib/crashlytics";
+import { updateVerseWidget } from "../lib/widget";
 
 // Keep the splash up until fonts and the saved theme are ready
 SplashScreen.preventAutoHideAsync();
@@ -29,6 +30,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     loadThemeChoice().finally(() => setThemeReady(true));
+    // Keep the home-screen widget on today's verse
+    updateVerseWidget();
   }, []);
 
   // Make sure prayer reminders are scheduled every time the app starts

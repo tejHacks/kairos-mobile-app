@@ -18,6 +18,7 @@ import TopBar from "../../components/TopBar";
 // Import external constants
 import { dailyPsalms } from "../../constants/daily-psalms";
 import { dailyVerses } from "../../constants/daily-verses";
+import { dayOfYear as getDayOfYear } from "../../lib/daily";
 import { dailyQuotes } from "../../constants/spiritual-quotes";
 import { themes } from "../../constants/themes";
 
@@ -39,13 +40,8 @@ const HAGAH_PLAY_STORE_URL =
 
 export default function MeditationScreen() {
   // Get daily content based on day of year
-  const dayOfYear = useMemo(() => {
-    const now = new Date();
-    const start = new Date(now.getFullYear(), 0, 0);
-    const diff = now.getTime() - start.getTime();
-    const oneDay = 1000 * 60 * 60 * 24;
-    return Math.floor(diff / oneDay);
-  }, []);
+  // Same day count as the home-screen widget, so both show the same verse
+  const dayOfYear = useMemo(() => getDayOfYear(), []);
 
   const todaysVerse = dailyVerses[dayOfYear % dailyVerses.length];
   const todaysQuote = dailyQuotes[dayOfYear % dailyQuotes.length];
