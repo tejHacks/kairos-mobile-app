@@ -24,6 +24,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  useAnimatedValue,
 } from "react-native";
 import { WebView } from "react-native-webview";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -268,7 +269,7 @@ function RichTextEditor({
       webviewRef.current?.postMessage(JSON.stringify({ type: "SET_CONTENT", content }));
       lastPushed.current = content;
     }
-  }, [content]);
+  }, [content, webviewRef]);
 
   return (
     <EditorWebView
@@ -291,7 +292,7 @@ function RichTextEditor({
           } else if (msg.type === "STATE") {
             onStateChange({ bold: msg.bold, italic: msg.italic, underline: msg.underline });
           }
-        } catch (e) {}
+        } catch {}
       }}
     />
   );
@@ -304,7 +305,7 @@ const EditorWebView = WebView as unknown as React.ComponentType<React.ComponentP
 
 export default function ScribeScreen() {
   const insets = useSafeAreaInsets();
-  const headerAnim = useRef(new Animated.Value(0)).current;
+  const headerAnim = useAnimatedValue(0);
 
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<EntryTag | null>(null);
@@ -356,7 +357,7 @@ export default function ScribeScreen() {
         Animated.timing(headerAnim, { toValue: 1, duration: 600, useNativeDriver: true }).start();
       }
     })();
-  }, []);
+  }, [headerAnim]);
 
   const persist = useCallback(async (list: JournalEntry[]) => {
     try {

@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { ArrowRight, Bell, BellOff, Clock, Plus, Trash2 } from "lucide-react-native";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Alert,
   Animated,
@@ -14,6 +14,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  useAnimatedValue,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Navbar from "../../components/Navbar";
@@ -201,7 +202,7 @@ interface PrayerCardProps {
 }
 
 const PrayerCard: React.FC<PrayerCardProps> = ({ hour, onToggle, onEdit, onDelete }) => {
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const fadeAnim = useAnimatedValue(0);
 
   useEffect(() => {
     Animated.timing(fadeAnim, { toValue: 1, duration: 300, useNativeDriver: true }).start();
@@ -302,32 +303,32 @@ const PRESETS = [
   { label: "Midnight", time: "00:00" },
 ];
 
+/** "18:30" → 06 / 30 / PM for the 12-hour inputs. */
+function split24(time24: string) {
+  const [h, m] = time24.split(":").map(Number);
+  return {
+    ampm: (h >= 12 ? "PM" : "AM") as "AM" | "PM",
+    hour: String(h % 12 === 0 ? 12 : h % 12).padStart(2, "0"),
+    minute: String(m).padStart(2, "0"),
+  };
+}
+
 const PrayerHourModal: React.FC<ModalProps> = ({ visible, initial, isNew, onSave, onClose }) => {
   const insets = useSafeAreaInsets();
-  const [name, setName] = useState("");
-  const [subtitle, setSubtitle] = useState("");
-  const [hourText, setHourText] = useState("06");
-  const [minuteText, setMinuteText] = useState("00");
-  const [ampm, setAmpm] = useState<"AM" | "PM">("AM");
+  // The parent remounts this form (via `key`) each time it opens, so state starts from `initial`.
+  const start = split24(initial?.time ?? "06:00");
+  const [name, setName] = useState(initial?.name ?? "");
+  const [subtitle, setSubtitle] = useState(initial?.subtitle ?? "");
+  const [hourText, setHourText] = useState(start.hour);
+  const [minuteText, setMinuteText] = useState(start.minute);
+  const [ampm, setAmpm] = useState<"AM" | "PM">(start.ampm);
 
   const setFrom24 = (time24: string) => {
-    const [h, m] = time24.split(":").map(Number);
-    setAmpm(h >= 12 ? "PM" : "AM");
-    setHourText(String(h % 12 === 0 ? 12 : h % 12).padStart(2, "0"));
-    setMinuteText(String(m).padStart(2, "0"));
+    const t = split24(time24);
+    setAmpm(t.ampm);
+    setHourText(t.hour);
+    setMinuteText(t.minute);
   };
-
-  useEffect(() => {
-    if (initial) {
-      setName(initial.name);
-      setSubtitle(initial.subtitle);
-      setFrom24(initial.time);
-    } else {
-      setName("");
-      setSubtitle("");
-      setFrom24("06:00");
-    }
-  }, [initial, visible]);
 
   // Digits only while typing; clamp once the field loses focus.
   const onHourChange = (text: string) => setHourText(text.replace(/[^0-9]/g, "").slice(0, 2));
@@ -564,18 +565,21 @@ export default function PlanScreen() {
   const [modalVisible, setModalVisible] = useState(false);
   const [editingHour, setEditingHour] = useState<PrayerHour | null>(null);
   const [isNewHour, setIsNewHour] = useState(false);
+  const [openCount, setOpenCount] = useState(0);
 
   const sorted = useMemo(() => [...hours].sort((a, b) => toMinutes(a.time) - toMinutes(b.time)), [hours]);
 
   const openEdit = (hour: PrayerHour) => {
     setEditingHour(hour);
     setIsNewHour(false);
+    setOpenCount((n) => n + 1);
     setModalVisible(true);
   };
 
   const openNew = () => {
     setEditingHour(null);
     setIsNewHour(true);
+    setOpenCount((n) => n + 1);
     setModalVisible(true);
   };
 
@@ -658,6 +662,7 @@ export default function PlanScreen() {
       <Navbar />
 
       <PrayerHourModal
+        key={openCount}
         visible={modalVisible}
         initial={editingHour}
         isNew={isNewHour}

@@ -20,6 +20,7 @@ export function updateVerseWidget(): void {
   if (Platform.OS === "web" || Constants.executionEnvironment === ExecutionEnvironment.StoreClient) return;
   try {
     // Loaded here, not at the top, so Expo Go never touches the native module.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const widget = require("../widgets/VerseWidget").default as {
       updateSnapshot(p: ReturnType<typeof propsFor>): void;
       updateTimeline?(entries: { date: Date; props: ReturnType<typeof propsFor> }[]): void;

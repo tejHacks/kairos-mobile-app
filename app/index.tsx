@@ -27,6 +27,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  useAnimatedValue,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -108,7 +109,7 @@ export default function IndexScreen() {
   const listRef = useRef<FlatList<Slide>>(null);
   const [index, setIndex] = useState(0);
   const [checking, setChecking] = useState(true);
-  const scrollX = useRef(new Animated.Value(0)).current;
+  const scrollX = useAnimatedValue(0);
 
   const [fontsLoaded] = useFonts({
     Inter_400Regular,
@@ -192,7 +193,7 @@ export default function IndexScreen() {
               <Text style={styles.greek}>καιρός</Text>
               <Text style={styles.appName}>Kairos</Text>
               <View style={styles.divider} />
-              <Text style={styles.meaning}>the appointed time · god's perfect timing</Text>
+              <Text style={styles.meaning}>the appointed time · god&apos;s perfect timing</Text>
               <Text style={styles.scripture}>
                 &quot;To every thing there is a season,{"\n"}
                 and a <Text style={styles.bold}>time</Text> to every purpose{"\n"}

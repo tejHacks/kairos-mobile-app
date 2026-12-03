@@ -19,6 +19,7 @@ import {
   TouchableOpacity,
   Vibration,
   View,
+  useAnimatedValue,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Navbar from "../../components/Navbar";
@@ -134,14 +135,12 @@ export default function Home() {
   const [showModal, setShowModal] = useState(false);
   const [prayerStartTime, setPrayerStartTime] = useState<number | null>(null);
 
-  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const pulseAnim = useAnimatedValue(1);
   const appState = useRef<AppStateStatus>((AppState.currentState as AppStateStatus | null) ?? "active");
 
   // ── Static memos ──
-  const anchorScripture = useMemo(
-    () =>
-      ANCHOR_SCRIPTURES[Math.floor(Math.random() * ANCHOR_SCRIPTURES.length)],
-    [],
+  const [anchorScripture] = useState(
+    () => ANCHOR_SCRIPTURES[Math.floor(Math.random() * ANCHOR_SCRIPTURES.length)],
   );
 
   // ── Live clock ──
@@ -221,12 +220,8 @@ export default function Home() {
     return () => clearInterval(interval);
   }, [view, duration, prayerStartTime]);
 
-  // ── Auto-finish timed prayer ──
-  useEffect(() => {
-    if (duration && remaining <= 0 && view === "praying") {
-      setShowModal(true);
-    }
-  }, [remaining, duration, view]);
+  // ── Auto-finish timed prayer: the finish modal opens when the timer runs out ──
+  const timeUp = !!duration && remaining <= 0 && view === "praying";
 
   // ── Pulse for upcoming prayer ──
   const nextPrayer = useMemo(() => getNextPrayer(), [getNextPrayer]);
@@ -496,7 +491,7 @@ export default function Home() {
       <Navbar />
 
       {/* ── Finish Modal ── */}
-      <Modal visible={showModal} transparent animationType="fade">
+      <Modal visible={showModal || timeUp} transparent animationType="fade">
         <View style={styles.modal}>
           <Text style={styles.modalTitle}>Pause. Write. Listen.</Text>
           <Text style={styles.modalText}>
