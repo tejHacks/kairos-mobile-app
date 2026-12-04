@@ -75,11 +75,11 @@ const FAST_PLANS: {
   {
     id: "water",
     label: "Water Fast",
-    desc: "Water only — no food",
+    desc: "Water only, no food",
     icon: Droplets,
     intensity: "moderate",
     benefits: [
-      "Deep focus — hunger reminds you to keep returning to prayer",
+      "Deep focus: hunger reminds you to keep returning to prayer",
       "Traditional biblical pattern used throughout scripture",
       "Physically resets appetite and cravings",
     ],
@@ -117,13 +117,13 @@ const FAST_PLANS: {
   {
     id: "full",
     label: "Full Fast",
-    desc: "Nothing — complete denial",
+    desc: "Nothing at all: complete denial",
     icon: Moon,
     intensity: "intense",
     benefits: [
       "The most complete form of self-denial",
       "Reserved for serious, focused seasons of prayer",
-      "Keep these shorter — 24-72 hours — unless medically guided",
+      "Keep these shorter (24-72 hours) unless medically guided",
     ],
     verse: "Turn ye even to me with all your heart, and with fasting, and with weeping, and with mourning.",
     ref: "Joel 2:12",
@@ -150,7 +150,7 @@ const FAST_PLANS: {
     intensity: "gentle",
     benefits: [
       "Trains your attention back to God's voice above every other input",
-      "Great for a set window each day — mornings or evenings",
+      "Great for a set window each day, mornings or evenings",
       "Pairs naturally with a phone fast",
     ],
     verse: "Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.",
@@ -163,9 +163,9 @@ const FAST_PLANS: {
     icon: Snowflake,
     intensity: "intense",
     benefits: [
-      "The most intense discipline in scripture — used rarely, for a reason",
+      "The most intense discipline in scripture, used rarely and for a reason",
       "Traditionally kept very short (hours, not days)",
-      "Requires real physical caution — see health notes below",
+      "Requires real physical caution; see the health notes below",
     ],
     verse: "Fast ye for me, and neither eat nor drink three days, night or day.",
     ref: "Esther 4:16",
@@ -335,7 +335,7 @@ export default function FastingScreen() {
     }
   }, []);
 
-  // ── Schedule (days of the week / daily) — now actually reminds them ──
+  // ── Schedule (days of the week / daily): now actually reminds them ──
   const toggleDay = (day: string) => {
     const next: FastState = {
       ...fast,
@@ -401,7 +401,7 @@ export default function FastingScreen() {
   const endFast = () => {
     Alert.alert(
       "End Fast",
-      `You've fasted for ${time.h}h ${time.m}m. Break your fast gently — start with water, then light food.`,
+      `You've fasted for ${time.h}h ${time.m}m. Break your fast gently: start with water, then light food.`,
       [
         { text: "Continue Fasting", style: "cancel" },
         {
@@ -511,7 +511,7 @@ export default function FastingScreen() {
                 &quot;{activePlan.verse}&quot;
               </Text>
               <Text style={{ fontSize: scaleFont(11), color: c.goldA(0.6), marginTop: scaleSize(10), textAlign: "right" }}>
-                — {activePlan.ref}
+                {activePlan.ref}
               </Text>
             </View>
 
@@ -703,7 +703,7 @@ export default function FastingScreen() {
                             marginBottom: scaleSize(14),
                           }}
                         >
-                          &quot;{plan.verse}&quot; — {plan.ref}
+                          &quot;{plan.verse}&quot; ({plan.ref})
                         </Text>
                         <TouchableOpacity
                           onPress={() => openSheet(plan.id)}
@@ -1043,7 +1043,7 @@ function HealthNote() {
     >
       <Heart size={scaleSize(16)} color={c.danger} strokeWidth={2} />
       <Text style={{ flex: 1, fontSize: scaleFont(12), color: c.ink(0.6), lineHeight: scaleFont(18) }}>
-        Fast with wisdom, not just zeal. Break every fast gently — water first, then light food — rather than
+        Fast with wisdom, not just zeal. Break every fast gently (water first, then light food) rather than
         a heavy meal. Stop early if you feel faint, dizzy, or unwell. If you&apos;re pregnant, nursing, managing
         diabetes, or on medication, talk to a doctor before longer or drier fasts.
       </Text>

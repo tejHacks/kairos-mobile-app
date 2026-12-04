@@ -85,7 +85,7 @@ async function cancelExistingReminders() {
 /**
  * Schedules (local) reminder notifications for the given weekdays, or daily,
  * at the given reminder time (24hr hour + minute).
- * Safe to call in Expo Go — this uses local scheduled notifications, not
+ * Safe to call in Expo Go: this uses local scheduled notifications, not
  * remote push, so it isn't affected by the SDK 53 Expo Go push removal.
  */
 export async function scheduleFastingReminders(

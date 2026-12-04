@@ -35,3 +35,17 @@ it("no psalm headings or editor markers leak into the text", () => {
 it("every reminder verse names its reference", () => {
   for (const v of REMINDER_VERSES) expect(v).toMatch(/\([1-3]? ?[A-Z][a-z]+ \d+:\d+\)$/);
 });
+
+it("has no em dashes anywhere in the app's source", () => {
+  // Node's fs and path, typed loosely (the app does not ship Node type definitions)
+  const fs: any = require("fs");
+  const path: any = require("path");
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e: any) =>
+      e.isDirectory() ? walk(path.join(dir, e.name)) : /\.(tsx?|json)$/.test(e.name) ? [path.join(dir, e.name)] : [],
+    );
+  const root: string = require("process").cwd(); // jest runs from the project root
+  const files = ["app", "components", "constants", "hooks", "lib", "widgets"].flatMap((d) => walk(path.join(root, d)));
+  const offenders = files.filter((f) => fs.readFileSync(f, "utf8").includes("—"));
+  expect(offenders).toEqual([]);
+});

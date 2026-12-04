@@ -59,7 +59,7 @@ export default function Navbar() {
         {tabs.map(({ label, icon: Icon, route, isMain }) => {
           const isActive = pathname === route;
 
-          // ALTAR — CENTER, RAISED, GLOWING c.gold
+          // ALTAR: CENTER, RAISED, GLOWING c.gold
           if (isMain) {
             return (
               <TouchableOpacity

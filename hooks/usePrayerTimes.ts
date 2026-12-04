@@ -35,7 +35,7 @@ export interface NotificationPreferences {
 
 const DEFAULT_NOTIFICATION_SOUND: NotificationSound = "default";
 
-// 3 presets shown on first install — user can edit/delete/add freely
+// 3 presets shown on first install: user can edit/delete/add freely
 export const DEFAULT_HOURS: PrayerHour[] = [
   {
     id: "morning",
@@ -238,7 +238,7 @@ export function usePrayerTimes() {
     [persist],
   );
 
-  // Create or update — no restrictions whatsoever
+  // Create or update: no restrictions whatsoever
   const saveHour = useCallback(
     (updated: PrayerHour) => {
       setHours((prev) => {
@@ -254,7 +254,7 @@ export function usePrayerTimes() {
     [persist],
   );
 
-  // Delete any hour — user owns all of them
+  // Delete any hour: user owns all of them
   const deleteHour = useCallback(
     (id: string) => {
       setHours((prev) => {

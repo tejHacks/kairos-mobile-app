@@ -104,7 +104,7 @@ export default function MeditationScreen() {
             </Text>
           </View>
 
-          {/* TODAY'S THEME — the one theme surfaced each day, no browser needed */}
+          {/* TODAY'S THEME: the one theme surfaced each day, no browser needed */}
           <View style={styles.todaysThemeCard}>
             <Text style={styles.cardLabel}>TODAY&apos;S THEME</Text>
             <Text style={styles.todaysThemeTitle}>{todaysTheme.title}</Text>
@@ -112,12 +112,12 @@ export default function MeditationScreen() {
             <Text style={styles.verseRef}>{todaysThemeVerse.ref}</Text>
           </View>
 
-          {/* HAGAH CROSS-PROMO — want to go deeper than a daily verse? */}
+          {/* HAGAH CROSS-PROMO: want to go deeper than a daily verse? */}
           <View style={styles.hagahCard}>
             <Text style={styles.cardLabel}>GO DEEPER</Text>
             <Text style={styles.hagahText}>
               Want to speak these declarations out loud instead of just reading them? Hagah is our
-              scripture-declaration app — spoken meditation with TTS, breathing rhythm, and full KJV
+              scripture-declaration app: spoken meditation with TTS, breathing rhythm, and full KJV
               battle topics.
             </Text>
             <TouchableOpacity
@@ -133,7 +133,7 @@ export default function MeditationScreen() {
           <Text style={styles.footer}>
             &quot;Thy word is a lamp unto my feet, and a light unto my
             path.&quot;
-            {"\n"}— Psalm 119:105 (KJV)
+            {"\n"}Psalm 119:105 (KJV)
           </Text>
         </ScrollView>
       </SafeAreaView>
@@ -149,7 +149,7 @@ const styles = themed(() => StyleSheet.create({
   },
 
   content: {
-    // TopBar already renders above this — no extra top gap needed
+    // TopBar already renders above this: no extra top gap needed
     paddingTop: scale(20),
     paddingBottom: 180, // Extra space for navbar
     paddingHorizontal: isTablet ? 40 : 24,

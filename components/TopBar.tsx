@@ -20,18 +20,18 @@ export default function TopBar({ title, subtitle }: TopBarProps) {
     <View
       style={{
         // insets.top alone keeps this clear of the notch/status bar on
-        // every device — iPhone notch/Dynamic Island, Android punch-hole,
+        // every device: iPhone notch/Dynamic Island, Android punch-hole,
         // all handled automatically. Only a small fixed top gap added on
         // top of that so it doesn't sit flush against it.
         paddingTop: insets.top + scaleSize(8),
-        paddingHorizontal: scaleSize(16), // was 20 — tightened
-        paddingBottom: scaleSize(12), // was 20 — tightened
+        paddingHorizontal: scaleSize(16), // was 20: tightened
+        paddingBottom: scaleSize(12), // was 20: tightened
         backgroundColor: c.bg,
         borderBottomWidth: 1,
         borderBottomColor: c.goldA(0.12),
       }}
     >
-      {/* Title + icons — same row, icons pushed right */}
+      {/* Title + icons: same row, icons pushed right */}
       <View
         style={{
           flexDirection: "row",
@@ -39,7 +39,7 @@ export default function TopBar({ title, subtitle }: TopBarProps) {
           justifyContent: "space-between",
         }}
       >
-        {/* Title — style freely here */}
+        {/* Title: style freely here */}
         <Text
           style={{
             fontSize: scaleFont(20),
@@ -51,7 +51,7 @@ export default function TopBar({ title, subtitle }: TopBarProps) {
           {title}
         </Text>
 
-        {/* Icon buttons — About & Settings, right side, same row as title */}
+        {/* Icon buttons: About & Settings, right side, same row as title */}
         <View
           style={{
             flexDirection: "row",
@@ -63,8 +63,8 @@ export default function TopBar({ title, subtitle }: TopBarProps) {
             onPress={() => router.push("/(main)/about" as any)}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={{
-              width: scaleSize(36), // was 34 — bumped up
-              height: scaleSize(36), // was 34 — bumped up
+              width: scaleSize(36), // was 34: bumped up
+              height: scaleSize(36), // was 34: bumped up
               borderRadius: scaleSize(18),
               backgroundColor: c.goldA(0.08),
               alignItems: "center",
@@ -78,8 +78,8 @@ export default function TopBar({ title, subtitle }: TopBarProps) {
             onPress={() => router.push("/(main)/settings" as any)}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={{
-              width: scaleSize(36), // was 34 — bumped up
-              height: scaleSize(36), // was 34 — bumped up
+              width: scaleSize(36), // was 34: bumped up
+              height: scaleSize(36), // was 34: bumped up
               borderRadius: scaleSize(18),
               backgroundColor: c.goldA(0.08),
               alignItems: "center",
@@ -91,14 +91,14 @@ export default function TopBar({ title, subtitle }: TopBarProps) {
         </View>
       </View>
 
-      {/* Subtitle — style freely here */}
+      {/* Subtitle: style freely here */}
       {subtitle ? (
         <Text
           style={{
-            fontSize: scaleFont(8), // was 11 — reduced
+            fontSize: scaleFont(8), // was 11: reduced
             color: c.ink(0.35),
             letterSpacing: 2,
-            marginTop: scaleSize(4), // was 5 — tightened
+            marginTop: scaleSize(4), // was 5: tightened
             textTransform: "uppercase",
           }}
         >

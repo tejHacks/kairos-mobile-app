@@ -56,7 +56,7 @@ const COMING_SOON = [
   {
     icon: () => <Shield size={20} color={c.gold} strokeWidth={2} />,
     title: "Warfare Guides",
-    desc: "Scripture-backed warfare prayers — standing firm against every principality.",
+    desc: "Scripture-backed warfare prayers, standing firm against every principality.",
   },
   {
     icon: () => <Clock size={20} color={c.gold} strokeWidth={2} />,
@@ -81,7 +81,7 @@ const COMING_SOON = [
   {
     icon: () => <Music size={20} color={c.gold} strokeWidth={2} />,
     title: "Sacred Chants",
-    desc: "Worship chants from your favourite ministers and artists — pray with sound.",
+    desc: "Worship chants from your favourite ministers and artists. Pray with sound.",
   },
   {
     icon: () => <Mic2 size={20} color={c.gold} strokeWidth={2} />,
@@ -125,7 +125,7 @@ export default function AboutScreen() {
           <View style={styles.divider} />
           <Text style={styles.heroQuote}>
             &quot;Men ought always to pray, and not to faint.&quot;{"\n"}
-            <Text style={styles.heroRef}>— Luke 18:1</Text>
+            <Text style={styles.heroRef}>Luke 18:1</Text>
           </Text>
         </View>
 
@@ -133,8 +133,8 @@ export default function AboutScreen() {
         <SectionTitle label="Why Kairos Exists" />
         <View style={styles.card}>
           <Text style={styles.paragraph}>
-            We live in a world engineered for distraction. Prayer — the most
-            powerful act available to a human being — gets pushed to last.
+            We live in a world engineered for distraction. Prayer, the most
+            powerful act available to a human being, gets pushed to last.
           </Text>
           <Text style={styles.paragraph}>
             Kairos was built to fight that. To give you structure, rhythm, and
@@ -143,7 +143,7 @@ export default function AboutScreen() {
           </Text>
           <Text style={styles.paragraph}>
             The name <Text style={styles.gold}>Kairos</Text> is Greek for{" "}
-            <Text style={styles.italic}>appointed time</Text> — the moment
+            <Text style={styles.italic}>appointed time</Text>: the moment
             heaven and earth intersect. That is what prayer is. That is what
             this app was built to protect.
           </Text>
@@ -157,7 +157,7 @@ export default function AboutScreen() {
             church, your pastor, or your personal study.
           </Text>
           <Text style={styles.paragraph}>
-            It is a quiet companion — a digital altar — designed to make your
+            It is a quiet companion, a digital altar, designed to make your
             prayer life more consistent, more intentional, and more alive.
           </Text>
         </View>
@@ -186,7 +186,7 @@ export default function AboutScreen() {
         <SectionTitle label="Support the Mission" />
         <View style={styles.card}>
           <Text style={styles.paragraph}>
-            Kairos is independently built — no team, no VC funding, just
+            Kairos is independently built: no team, no VC funding, just
             faith and code. If this app has helped you pray, please consider
             supporting its development.
           </Text>
@@ -239,19 +239,19 @@ export default function AboutScreen() {
           <ContactRow
             icon={<Bug size={18} color={c.gold} strokeWidth={2} />}
             label="Report a Bug"
-            onPress={() => sendEmail("Kairos App — Bug Report")}
+            onPress={() => sendEmail("Kairos App: Bug Report")}
           />
           <ContactRow
             icon={<Zap size={18} color={c.gold} strokeWidth={2} />}
             label="Suggest a Feature"
-            onPress={() => sendEmail("Kairos App — Feature Suggestion")}
+            onPress={() => sendEmail("Kairos App: Feature Suggestion")}
           />
         </View>
 
         {/* ── FOOTER ── */}
         <Text style={styles.footer}>
           &quot;Teach us to number our days, that we may apply our hearts unto
-          wisdom.&quot;{"\n"}— Psalm 90:12{"\n\n"}
+          wisdom.&quot;{"\n"}Psalm 90:12{"\n\n"}
           Kairos v1.0 · Launching July 2025{"\n"}
           Built in faith. Offered in service.
         </Text>
@@ -259,7 +259,7 @@ export default function AboutScreen() {
 
       <Navbar />
 
-      {/* CONTACT MODAL — kept for backwards compat */}
+      {/* CONTACT MODAL: kept for backwards compat */}
       <Modal visible={contactVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>

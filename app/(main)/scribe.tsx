@@ -154,7 +154,7 @@ const exportEntryToPdf = async (entry: JournalEntry) => {
     if (canShare) {
       await Sharing.shareAsync(uri, {
         mimeType: "application/pdf",
-        dialogTitle: `${entry.title} — Scribe`,
+        dialogTitle: `${entry.title} · Scribe`,
         UTI: "com.adobe.pdf",
       });
     } else {
@@ -171,7 +171,7 @@ const exportEntryToPdf = async (entry: JournalEntry) => {
 // A plain TextInput can't hold more than one style at once, so real
 // "press B, it's bold now, keep typing, stays bold" behavior needs a real
 // contenteditable surface. Mirrors the pattern used in ExpoForge's CodeEditor
-// — a small bundled HTML page rendered in a WebView.
+// a small bundled HTML page rendered in a WebView.
 
 const editorHtml = (p: { text: string; muted: string; caret: string; strong: string }) => `<!DOCTYPE html>
 <html><head><meta charset="utf-8" />

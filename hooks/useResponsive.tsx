@@ -3,7 +3,7 @@ import { Dimensions, PixelRatio } from "react-native";
 // Get device screen width and height
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
 
-// Reference dimensions — based roughly on iPhone 12
+// Reference dimensions: based roughly on iPhone 12
 const baseWidth = 390;
 const baseHeight = 844;
 

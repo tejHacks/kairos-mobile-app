@@ -338,7 +338,7 @@ export default function Home() {
               <Text style={styles.scriptureRef}>{anchorScripture.ref}</Text>
             </View>
 
-            {/* ── Next Prayer Card — from user's actual times ── */}
+            {/* ── Next Prayer Card: from user's actual times ── */}
             {nextPrayer ? (
               <Animated.View
                 style={[
