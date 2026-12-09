@@ -1,0 +1,9 @@
+expo.modules.kairosalarm.kairos-alarm-pngs-0 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/build/generated/res/pngs/release
+expo.modules.kairosalarm.kairos-alarm-updated_navigation_xml-1 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/build/generated/updated_navigation_xml/release
+expo.modules.kairosalarm.kairos-alarm-mergeReleaseResources-2 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+expo.modules.kairosalarm.kairos-alarm-mergeReleaseResources-3 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+expo.modules.kairosalarm.kairos-alarm-release-4 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/build/intermediates/merged_res/release/mergeReleaseResources
+expo.modules.kairosalarm.kairos-alarm-release-5 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/build/intermediates/packaged_res/release/packageReleaseResources
+expo.modules.kairosalarm.kairos-alarm-main-6 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/res
+expo.modules.kairosalarm.kairos-alarm-release-7 /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/release/res
+gradleHome-0 /Users/mac/.gradle

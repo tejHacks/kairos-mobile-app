@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { useCallback, useEffect, useState } from "react";
 import { Platform } from "react-native";
+import * as KairosAlarm from "@/modules/kairos-alarm";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -31,6 +32,8 @@ export interface NotificationPreferences {
   sound: NotificationSound;
   customSoundUri?: string;
   customSoundName?: string;
+  /** Ring like an alarm (AlarmKit on iOS, a full-screen alarm on Android) instead of a notification. */
+  alarmStyle: boolean;
 }
 
 const DEFAULT_NOTIFICATION_SOUND: NotificationSound = "default";
@@ -86,6 +89,7 @@ export async function getNotificationPreferences(): Promise<NotificationPreferen
         remindersEnabled: true,
         soundEnabled: true,
         sound: DEFAULT_NOTIFICATION_SOUND,
+        alarmStyle: false,
       };
     }
     const settings = JSON.parse(raw) as {
@@ -94,6 +98,7 @@ export async function getNotificationPreferences(): Promise<NotificationPreferen
       notificationSound?: NotificationSound;
       customNotificationSoundUri?: string;
       customNotificationSoundName?: string;
+      alarmStyle?: boolean;
     };
     return {
       remindersEnabled: settings.remindersEnabled ?? true,
@@ -101,6 +106,7 @@ export async function getNotificationPreferences(): Promise<NotificationPreferen
       sound: settings.notificationSound ?? DEFAULT_NOTIFICATION_SOUND,
       customSoundUri: settings.customNotificationSoundUri,
       customSoundName: settings.customNotificationSoundName,
+      alarmStyle: settings.alarmStyle ?? false,
     };
   } catch (e) {
     console.warn("[Kairos] Notification preferences read failed:", e);
@@ -108,6 +114,7 @@ export async function getNotificationPreferences(): Promise<NotificationPreferen
       remindersEnabled: true,
       soundEnabled: true,
       sound: DEFAULT_NOTIFICATION_SOUND,
+      alarmStyle: false,
     };
   }
 }
@@ -128,7 +135,7 @@ async function rescheduleNotifications(hours: PrayerHour[]): Promise<void> {
     const granted = await requestPermission();
     if (!granted) return;
 
-    const { remindersEnabled, soundEnabled, sound } = await getNotificationPreferences();
+    const { remindersEnabled, soundEnabled, sound, alarmStyle } = await getNotificationPreferences();
     const isCustom = sound === "custom";
     const notificationSound = soundEnabled
       ? isCustom
@@ -153,7 +160,31 @@ async function rescheduleNotifications(hours: PrayerHour[]): Promise<void> {
     );
 
     // Reminders switched off in Settings: leave nothing scheduled.
-    if (!remindersEnabled) return;
+    if (!remindersEnabled) {
+      await KairosAlarm.cancelGroup("prayer");
+      return;
+    }
+
+    // Ring like an alarm: native alarms instead of notifications, never both.
+    if (alarmStyle && KairosAlarm.isAvailable()) {
+      await KairosAlarm.setAlarms(
+        "prayer",
+        hours
+          .filter((h) => h.enabled)
+          .map((hour, i) => {
+            const [hStr, mStr] = hour.time.split(":");
+            return {
+              id: hour.id,
+              hour: parseInt(hStr, 10),
+              minute: parseInt(mStr, 10),
+              title: `🕊️ ${hour.name}`,
+              body: `${hour.subtitle}\n${REMINDER_VERSES[i % REMINDER_VERSES.length]}`,
+            };
+          }),
+      );
+      return;
+    }
+    await KairosAlarm.cancelGroup("prayer");
 
     for (const [i, hour] of hours.filter((h) => h.enabled).entries()) {
       const [hStr, mStr] = hour.time.split(":");

@@ -82,7 +82,8 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.olateju.kairos",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAlarmKitUsageDescription": "Kairos rings your prayer and fasting reminders like an alarm, so you don't miss them."
       },
       "googleServicesFile": "./GoogleService-Info.plist"
     },

@@ -1,0 +1,110 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:1:1-45:12
+INJECTED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:1:1-45:12
+	package
+		INJECTED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:1:11-69
+uses-permission#android.permission.SCHEDULE_EXACT_ALARM
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:2:3-77
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:2:20-74
+uses-permission#android.permission.USE_FULL_SCREEN_INTENT
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:3:3-79
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:3:20-76
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:4:3-75
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:4:20-72
+uses-permission#android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:5:3-90
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:5:20-87
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:6:3-79
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:6:20-76
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:7:3-75
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:7:20-72
+uses-permission#android.permission.VIBRATE
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:8:3-64
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:8:20-61
+uses-permission#android.permission.WAKE_LOCK
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:9:3-66
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:9:20-63
+application
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:11:3-44:17
+receiver#expo.modules.kairosalarm.AlarmReceiver
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:13:5-15:34
+	android:exported
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:15:7-31
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:14:7-60
+receiver#expo.modules.kairosalarm.BootReceiver
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:18:5-28:16
+	android:exported
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:20:7-30
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:19:7-59
+intent-filter#action:name:android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED+action:name:android.intent.action.BOOT_COMPLETED+action:name:android.intent.action.MY_PACKAGE_REPLACED+action:name:android.intent.action.TIMEZONE_CHANGED+action:name:android.intent.action.TIME_SET
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:21:7-27:23
+action#android.intent.action.BOOT_COMPLETED
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:22:9-71
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:22:17-68
+action#android.intent.action.TIME_SET
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:23:9-65
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:23:17-62
+action#android.intent.action.TIMEZONE_CHANGED
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:24:9-73
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:24:17-70
+action#android.intent.action.MY_PACKAGE_REPLACED
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:25:9-76
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:25:17-73
+action#android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:26:9-99
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:26:17-96
+service#expo.modules.kairosalarm.AlarmService
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:30:5-33:55
+	android:exported
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:32:7-31
+	android:foregroundServiceType
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:33:7-52
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:31:7-59
+activity#expo.modules.kairosalarm.AlarmActivity
+ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:35:5-43:37
+	android:turnScreenOn
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:43:7-34
+	android:excludeFromRecents
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:38:7-40
+	android:showWhenLocked
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:40:7-36
+	android:launchMode
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:39:7-37
+	android:exported
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:37:7-31
+	android:theme
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:42:7-69
+	android:taskAffinity
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:41:7-30
+	android:name
+		ADDED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml:36:7-60
+uses-sdk
+INJECTED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml
+INJECTED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/mac/Developer/mobile-apps/kairos/modules/kairos-alarm/android/src/main/AndroidManifest.xml

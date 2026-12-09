@@ -1,0 +1,10 @@
+{
+  "name": "kairos-alarm",
+  "version": "1.0.0",
+  "description": "Prayer reminders that ring like an alarm: AlarmKit on iOS, exact alarms with a full-screen alert on Android.",
+  "main": "index.ts",
+  "license": "MIT",
+  "author": "Olateju Olamide",
+  "homepage": "https://github.com/tejHacks/kairos-mobile-app",
+  "private": true
+}

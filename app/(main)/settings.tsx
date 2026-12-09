@@ -1,7 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
-import { Platform, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Platform, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
+import * as KairosAlarm from "@/modules/kairos-alarm";
 import Navbar from "../../components/Navbar";
 import TopBar from "../../components/TopBar";
 import { rescheduleSavedPrayerNotifications } from "../../hooks/usePrayerTimes";
@@ -19,6 +20,7 @@ const STORAGE_KEY = "@kairos/settings";
 interface SettingsState {
   remindersEnabled: boolean;
   soundEnabled: boolean;
+  alarmStyle: boolean;
   fastingRemindersEnabled: boolean;
   dailyVerseEnabled: boolean;
   autoSaveJournal: boolean;
@@ -27,6 +29,7 @@ interface SettingsState {
 const DEFAULT_SETTINGS: SettingsState = {
   remindersEnabled: true,
   soundEnabled: true,
+  alarmStyle: false,
   fastingRemindersEnabled: true,
   dailyVerseEnabled: true,
   autoSaveJournal: true,
@@ -55,8 +58,17 @@ export default function SettingsScreen() {
     setSettings(next);
     try {
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      if (next.remindersEnabled !== settings.remindersEnabled || next.soundEnabled !== settings.soundEnabled) {
+      const alarmChanged = next.alarmStyle !== settings.alarmStyle;
+      if (
+        alarmChanged ||
+        next.remindersEnabled !== settings.remindersEnabled ||
+        next.soundEnabled !== settings.soundEnabled
+      ) {
         await rescheduleSavedPrayerNotifications();
+      }
+      if (alarmChanged && next.fastingRemindersEnabled) {
+        const f = await getFastingSchedule();
+        await scheduleFastingReminders(f.selectedDays, f.dailyFast, f.reminderHour, f.reminderMinute);
       }
       if (next.fastingRemindersEnabled !== settings.fastingRemindersEnabled) {
         if (next.fastingRemindersEnabled) {
@@ -73,6 +85,51 @@ export default function SettingsScreen() {
 
   const updateSetting = async <K extends keyof SettingsState>(key: K, value: SettingsState[K]) => {
     await saveSettings({ ...settings, [key]: value });
+  };
+
+  // Turning alarms on: ask iOS for AlarmKit permission; on Android, check the
+  // two switches that make an alarm exact and full screen.
+  const setAlarmStyle = async (on: boolean) => {
+    if (!on) return updateSetting("alarmStyle", false);
+    const ok = await KairosAlarm.requestAuthorization();
+    if (!ok) {
+      Alert.alert(
+        "Alarms are off for Kairos",
+        "Allow Kairos to use alarms in Settings so your prayer times can ring.",
+        [
+          { text: "Not now", style: "cancel" },
+          { text: "Open Settings", onPress: () => KairosAlarm.openSettings("app") },
+        ],
+      );
+      return;
+    }
+    await updateSetting("alarmStyle", true);
+    if (Platform.OS !== "android") return;
+    const status = await KairosAlarm.getStatus();
+    if (!status.exact) {
+      Alert.alert(
+        "Ring on the minute",
+        "Android needs your OK for Kairos to ring at the exact time. Turn on \"Alarms & reminders\" for Kairos.",
+        [
+          { text: "Later", style: "cancel" },
+          { text: "Allow", onPress: () => KairosAlarm.openSettings("exact") },
+        ],
+      );
+    } else if (!status.fullScreen) {
+      Alert.alert(
+        "Show on the lock screen",
+        "Let Kairos fill the screen when an alarm rings, like your clock app does.",
+        [
+          { text: "Later", style: "cancel" },
+          { text: "Allow", onPress: () => KairosAlarm.openSettings("fullScreen") },
+        ],
+      );
+    }
+  };
+
+  const testAlarm = async () => {
+    await KairosAlarm.test(10, "🕊️ Kairos", "This is how your prayer alarm will sound.");
+    Alert.alert("Alarm set", "It will ring in 10 seconds. Lock your phone to see the full alarm.");
   };
 
   if (loading) {
@@ -108,6 +165,21 @@ export default function SettingsScreen() {
             value={settings.soundEnabled}
             onChange={(v) => updateSetting("soundEnabled", v)}
           />
+          {KairosAlarm.isAvailable() && (
+            <>
+              <OptionRow
+                label="Ring like an alarm"
+                hint="Rings until you stop it, even in silent mode, and fills the lock screen. For prayer and fasting reminders."
+                value={settings.alarmStyle}
+                onChange={setAlarmStyle}
+              />
+              {settings.alarmStyle && (
+                <TouchableOpacity style={styles.testButton} onPress={testAlarm} accessibilityRole="button">
+                  <Text style={styles.testButtonText}>Test alarm (rings in 10 seconds)</Text>
+                </TouchableOpacity>
+              )}
+            </>
+          )}
         </Section>
 
         {/* ── Fasting Reminders ── */}
@@ -173,10 +245,23 @@ function Section({ title, desc, children }: { title: string; desc: string; child
   );
 }
 
-function OptionRow({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+function OptionRow({
+  label,
+  hint,
+  value,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  value: boolean;
+  onChange: (v: boolean) => void;
+}) {
   return (
     <View style={styles.optionRow}>
-      <Text style={styles.optionLabel}>{label}</Text>
+      <View style={{ flex: 1, marginRight: scaleSize(12) }}>
+        <Text style={[styles.optionLabel, { marginRight: 0 }]}>{label}</Text>
+        {hint ? <Text style={styles.optionHint}>{hint}</Text> : null}
+      </View>
       <Switch
         value={value}
         onValueChange={onChange}
@@ -258,6 +343,16 @@ const styles = themed(() => StyleSheet.create({
     marginBottom: verticalScale(10),
   },
   optionLabel: { color: c.text, fontSize: scaleFont(15), flex: 1, marginRight: scaleSize(12) },
+  optionHint: { color: c.textMuted, fontSize: scaleFont(12.5), lineHeight: scaleFont(17), marginTop: verticalScale(4) },
+  testButton: {
+    borderWidth: 1.5,
+    borderColor: c.gold,
+    borderRadius: scaleSize(14),
+    paddingVertical: verticalScale(12),
+    alignItems: "center",
+    marginBottom: verticalScale(10),
+  },
+  testButtonText: { color: c.gold, fontSize: scaleFont(14.5), fontWeight: "700" },
   segment: { flexDirection: "row", gap: scaleSize(8) },
   segmentItem: {
     flex: 1,

@@ -1,5 +1,6 @@
 import * as Notifications from "expo-notifications";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as KairosAlarm from "@/modules/kairos-alarm";
 
 export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -102,6 +103,35 @@ export async function scheduleFastingReminders(
     }
 
     await cancelExistingReminders();
+    await AsyncStorage.setItem(
+      SCHEDULE_STORAGE_KEY,
+      JSON.stringify({ selectedDays, dailyFast, reminderHour, reminderMinute }),
+    );
+
+    // Ring like an alarm (Settings): native alarms instead of notifications.
+    if ((await alarmStyleOn()) && KairosAlarm.isAvailable()) {
+      const weekdays = dailyFast
+        ? []
+        : selectedDays.map((d) => DAY_TO_WEEKDAY_NUM[d]).filter((n): n is number => !!n);
+      await AsyncStorage.setItem(NOTIFICATION_IDS_KEY, JSON.stringify([]));
+      await KairosAlarm.setAlarms(
+        "fasting",
+        dailyFast || weekdays.length
+          ? [
+              {
+                id: "fast",
+                hour: reminderHour,
+                minute: reminderMinute,
+                weekdays,
+                title: "Time to fast 🙏",
+                body: "Today's your fasting day. Deny yourself, draw near.",
+              },
+            ]
+          : [],
+      );
+      return;
+    }
+    await KairosAlarm.cancelGroup("fasting");
 
     const newIds: string[] = [];
 
@@ -148,10 +178,20 @@ export async function scheduleFastingReminders(
   }
 }
 
+async function alarmStyleOn(): Promise<boolean> {
+  try {
+    const raw = await AsyncStorage.getItem("@kairos/settings");
+    return raw ? JSON.parse(raw).alarmStyle === true : false;
+  } catch {
+    return false;
+  }
+}
+
 /** Cancels every scheduled fasting reminder (used when fasting reminders are turned off). */
 export async function cancelFastingReminders(): Promise<void> {
   try {
     await cancelExistingReminders();
+    await KairosAlarm.cancelGroup("fasting");
     await AsyncStorage.removeItem(NOTIFICATION_IDS_KEY);
   } catch (e) {
     console.error("[Kairos] Failed to cancel fasting reminders:", e);
